@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WOC — Meningitis TB + Post VP Shunt | Nurul Febrian 220120250027</title>
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --bg2: #ffffff;
+    --bg3: #f0ede8;
+    --border: #e2ddd6;
+    --border2: #c8c2b8;
+    --text: #1a1917;
+    --text2: #5a5750;
+    --text3: #8a8580;
+    --purple: #7F77DD; --purple-l: #EEEDFE; --purple-d: #3C3489;
+    --teal: #1D9E75; --teal-l: #E1F5EE; --teal-d: #085041;
+    --coral: #D85A30; --coral-l: #FAECE7; --coral-d: #4A1B0C;
+    --amber: #BA7517; --amber-l: #FAEEDA; --amber-d: #412402;
+    --blue: #378ADD; --blue-l: #E6F1FB; --blue-d: #042C53;
+    --red: #E24B4A; --red-l: #FCEBEB; --red-d: #501313;
+    --shadow: 0 2px 8px rgba(0,0,0,0.07);
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(248,247,244,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 0 20px; height: 52px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-brand { font-size: 13px; font-weight: 600; color: var(--text); }
+  .nav-brand span { color: var(--text3); font-weight: 400; }
+  .nav-tabs { display: flex; gap: 4px; }
+  .nav-tab { padding: 6px 12px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 500; cursor: pointer; border: none; background: none; color: var(--text2); transition: all 0.15s; }
+  .nav-tab:hover { background: var(--bg3); color: var(--text); }
+  .nav-tab.active { background: var(--text); color: white; }
+
+  /* PAGE */
+  .page { display: none; padding-top: 64px; min-height: 100vh; }
+  .page.active { display: block; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
+
+  /* HERO */
+  .hero { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; }
+  .hero h1 { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; }
+  .badge-purple { background: var(--purple-l); color: var(--purple-d); }
+  .badge-teal { background: var(--teal-l); color: var(--teal-d); }
+  .badge-amber { background: var(--amber-l); color: var(--amber-d); }
+  .badge-blue { background: var(--blue-l); color: var(--blue-d); }
+  .badge-red { background: var(--red-l); color: var(--red-d); }
+
+  /* LEGEND */
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+  .leg { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text2); }
+  .leg-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+
+  /* WOC SVG WRAPPER */
+  .woc-scroll { width: 100%; overflow-x: auto; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .woc-scroll svg { display: block; min-width: 900px; }
+
+  /* TOOLTIP */
+  #tooltip { position: fixed; z-index: 999; background: var(--bg2); border: 1px solid var(--border2); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 12px; color: var(--text); max-width: 300px; line-height: 1.55; pointer-events: none; opacity: 0; transition: opacity 0.15s; box-shadow: var(--shadow); }
+  #tooltip.show { opacity: 1; }
+
+  /* DX PAGE */
+  .section-title { font-size: 13px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; }
+  .dx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; margin-bottom: 28px; }
+  .dx-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; cursor: pointer; transition: all 0.15s; position: relative; }
+  .dx-card:hover { border-color: var(--border2); box-shadow: var(--shadow); transform: translateY(-1px); }
+  .dx-card.priority { border-left: 3px solid var(--amber); }
+  .dx-card .p-num { font-size: 10px; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .dx-card .dx-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; line-height: 1.4; }
+  .dx-card .dx-code { font-size: 12px; color: var(--text2); margin-bottom: 8px; }
+  .dx-card .dx-type { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px; }
+  .dx-card .dx-etio { font-size: 12px; color: var(--text2); margin-top: 8px; line-height: 1.5; display: none; border-top: 1px solid var(--border); padding-top: 8px; }
+  .dx-card.open .dx-etio { display: block; }
+  .dx-card .toggle-hint { font-size: 11px; color: var(--text3); margin-top: 6px; }
+
+  /* MODAL / DETAIL */
+  .modal-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal { background: var(--bg2); border-radius: var(--radius); max-width: 640px; width: 100%; max-height: 80vh; overflow-y: auto; padding: 28px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+  .modal-close { position: absolute; top: 16px; right: 16px; width: 28px; height: 28px; border-radius: 50%; background: var(--bg3); border: none; cursor: pointer; font-size: 16px; color: var(--text2); display: flex; align-items: center; justify-content: center; }
+  .modal h2 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .modal .modal-code { font-size: 12px; color: var(--text2); margin-bottom: 16px; }
+  .modal-section { margin-bottom: 16px; }
+  .modal-section h3 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text3); margin-bottom: 8px; }
+  .modal-section ul { padding-left: 16px; font-size: 13px; color: var(--text2); }
+  .modal-section ul li { margin-bottom: 4px; line-height: 1.5; }
+  .alur-box { background: var(--bg3); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 12px; color: var(--text); line-height: 1.7; font-family: monospace; }
+
+  /* TERAPI PAGE */
+  .terapi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-bottom: 28px; }
+  .terapi-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+  .terapi-card h4 { font-size: 13px; font-weight: 600; color: var(--blue-d); margin-bottom: 8px; }
+  .terapi-card ul { padding-left: 14px; font-size: 12px; color: var(--text2); }
+  .terapi-card ul li { margin-bottom: 3px; }
+
+  /* INFO TABLE */
+  .info-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 20px; }
+  .info-table th { text-align: left; padding: 8px 12px; background: var(--bg3); color: var(--text2); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid var(--border); }
+  .info-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; }
+  .info-table tr:last-child td { border-bottom: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .nav-tabs { display: none; }
+    .hero h1 { font-size: 16px; }
+  }
+
+  /* NODE hover */
+  .woc-node { cursor: pointer; }
+  .woc-node:hover rect, .woc-node:hover ellipse { opacity: 0.82; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">WOC Keperawatan <span>· Meningitis TB + Post VP Shunt</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('woc')">Web of Causation</button>
+    <button class="nav-tab" onclick="showPage('dx')">20 Diagnosis</button>
+    <button class="nav-tab" onclick="showPage('prioritas')">10 Prioritas</button>
+    <button class="nav-tab" onclick="showPage('terapi')">Terapi</button>
+    <button class="nav-tab" onclick="showPage('info')">Info Pasien</button>
+  </div>
+</nav>
+
+<!-- TOOLTIP -->
+<div id="tooltip"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══ PAGE: WOC ═══ -->
+<div class="page active" id="page-woc">
+<div class="container">
+  <div class="hero">
+    <h1>Web of Causation (WOC)</h1>
+    <p style="font-size:13px;color:var(--text2);margin-top:4px">Pasien Anak, 9 tahun · Post VP Shunt + Meningitis TB Vellore Grade III + Hidrosefalus Komunikan</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:2px">PHCU Lt. 2, RSUP Dr. Hasan Sadikin Bandung · Pembimbing: Fanny Adistie, S.Kep., Ners., M.Kep., Ph.D.</p>
+    <div class="hero-meta">
+      <span class="badge badge-purple">NIM 220120250027 · Nurul Febrian</span>
+      <span class="badge badge-teal">Magister Keperawatan Anak · UNPAD</span>
+      <span class="badge badge-amber">Dikaji: 22 Juni 2026</span>
+      <span class="badge badge-red">GCS E3M5V2 · Somnolen</span>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="leg"><div class="leg-dot" style="background:var(--purple)"></div>Etiologi / faktor risiko</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--teal)"></div>Patofisiologi / mekanisme</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--coral)"></div>Manifestasi klinis</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--amber)"></div>Diagnosis keperawatan</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--blue)"></div>Terapi / intervensi</div>
+    <p style="font-size:12px;color:var(--text3);margin-left:8px">· Klik setiap node untuk detail</p>
+  </div>
+
+  <div class="woc-scroll">
+<svg viewBox="0 0 940 1720" width="100%" style="min-width:900px">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+  <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<!-- ═══ BARIS 0: ETIOLOGI UTAMA ═══ -->
+<g class="woc-node" onclick="openModal('etio-mtb')">
+  <rect x="295" y="16" width="350" height="48" rx="8" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1"/>
+  <text x="470" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#3C3489">Infeksi Mycobacterium tuberculosis</text>
+  <text x="470" y="53" text-anchor="middle" font-size="11" fill="#534AB7">TCM MTB (+) Medium · riwayat kontak TB ibu kandung</text>
+</g>
+
+<!-- panah ke dua cabang -->
+<line x1="470" y1="64" x2="210" y2="108" stroke="#7F77DD" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+<line x1="470" y1="64" x2="730" y2="108" stroke="#7F77DD" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+
+<!-- ═══ BARIS 1: DUA CABANG ═══ -->
+<g class="woc-node" onclick="openModal('paru')">
+  <rect x="70" y="108" width="280" height="48" rx="8" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1"/>
+  <text x="210" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#3C3489">Infiltrasi parenkim paru</text>
+  <text x="210" y="145" text-anchor="middle" font-size="11" fill="#534AB7">TB paru + infeksi sekunder · rontgen 11/6</text>
+</g>
+
+<g class="woc-node" onclick="openModal('ssp')">
+  <rect x="590" y="108" width="280" height="48" rx="8" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1"/>
+  <text x="730" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#3C3489">Penyebaran hematogen ke SSP</text>
+  <text x="730" y="145" text-anchor="middle" font-size="11" fill="#534AB7">Meningitis TB Vellore Grade III</text>
+</g>
+
+<!-- ═══ BARIS 2 KIRI: paru → gangguan ventilasi ═══ -->
+<line x1="210" y1="156" x2="210" y2="196" stroke="#1D9E75" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+<g class="woc-node" onclick="openModal('vq')">
+  <rect x="60" y="196" width="300" height="48" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/>
+  <text x="210" y="215" text-anchor="middle" font-size="12" font-weight="700" fill="#085041">Ketidakseimbangan V/Q</text>
+  <text x="210" y="233" text-anchor="middle" font-size="11" fill="#0F6E56">SpO₂ 77% RA · RR 40x/mnt · disfungsi napas sentral</text>
+</g>
+
+<!-- ═══ BARIS 2 KANAN: SSP → obstruksi LCS ═══ -->
+<line x1="730" y1="156" x2="730" y2="196" stroke="#1D9E75" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+<g class="woc-node" onclick="openModal('lcs')">
+  <rect x="590" y="196" width="280" height="48" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/>
+  <text x="730" y="215" text-anchor="middle" font-size="12" font-weight="700" fill="#085041">Obstruksi vili arakhnoid → akumulasi LCS</text>
+  <text x="730" y="233" text-anchor="middle" font-size="11" fill="#0F6E56">Hidrosefalus komunikan · Evans Index 0,39</text>
+</g>
+
+<!-- ═══ BARIS 3 KIRI: dx napas ═══ -->
+<line x1="210" y1="244" x2="210" y2="284" stroke="#BA7517" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+<g class="woc-node" onclick="openModal('dx4')">
+  <rect x="55" y="284" width="310" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+  <text x="210" y="303" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">Gangguan Ventilasi Spontan (D.0004)</text>
+  <text x="210" y="321" text-anchor="middle" font-size="11" fill="#633806">Aktual · O₂ NRM 10 lpm → NK 0,5 lpm</text>
+</g>
+
+<line x1="210" y1="332" x2="210" y2="372" stroke="#BA7517" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+<g class="woc-node" onclick="openModal('dx8')">
+  <rect x="55" y="372" width="310" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+  <text x="210" y="391" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">Risiko Bersihan Jalan Napas (D.0001)</text>
+  <text x="210" y="409" text-anchor="middle" font-size="11" fill="#633806">Risiko · GCS inadekuat · refleks batuk ↓</text>
+</g>
+
+<!-- ═══ BARIS 3 KANAN: LCS → peningkatan TIK ═══ -->
+<line x1="730" y1="244" x2="730" y2="284" stroke="#1D9E75" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+<g class="woc-node" onclick="openModal('ttik')">
+  <rect x="580" y="284" width="300" height="48" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/>
+  <text x="730" y="303" text-anchor="middle" font-size="12" font-weight="700" fill="#085041">Peningkatan TIK + edema serebri</text>
+  <text x="730" y="321" text-anchor="middle" font-size="11" fill="#0F6E56">Tuberkuloma subcortical · ONSD mendekati batas</text>
+</g>
+
+<!-- TIK → dx kapasitas adaptif (tengah) -->
+<line x1="660" y1="308" x2="510" y2="372" stroke="#BA7517" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+<!-- TIK → respons Cushing (kanan) -->
+<line x1="730" y1="332" x2="730" y2="372" stroke="#1D9E75" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+
+<!-- ═══ PENURUNAN KAPASITAS ADAPTIF (TENGAH) ═══ -->
+<g class="woc-node" onclick="openModal('dx1')">
+  <rect x="345" y="372" width="290" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+  <text x="490" y="391" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">Penurunan Kapasitas Adaptif Intrakranial (D.0066)</text>
+  <text x="490" y="409" text-anchor="middle" font-size="11" fill="#633806">Aktual · PRIORITAS 1 · VP Shunt 17/6/2026</text>
+</g>
+
+<!-- ═══ RESPONS CUSHING (KANAN) ═══ -->
+<g class="woc-node" onclick="openModal('cushing')">
+  <rect x="580" y="372" width="300" height="48" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/>
+  <text x="730" y="391" text-anchor="middle" font-size="12" font-weight="700" fill="#085041">Respons Cushing: aktivasi simpatis masif</text>
+  <text x="730" y="409" text-anchor="middle" font-size="11" fill="#0F6E56">TD 187/116 mmHg · takikardia persisten</text>
+</g>
+
+<!-- ═══ BARIS 4 TENGAH: Kapasitas adaptif → perfusi serebral ═══ -->
+<line x1="430" y1="420" x2="430" y2="460" stroke="#BA7517" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+<g class="woc-node" onclick="openModal('dx2')">
+  <rect x="315" y="460" width="230" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+  <text x="430" y="479" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">Perfusi Serebral Tidak Efektif (D.0017)</text>
+  <text x="430" y="497" text-anchor="middle" font-size="11" fill="#633806">Aktual · PRIORITAS 2 · pupil anisokor</text>
+</g>
+
+<!-- Respons Cushing → perfusi perifer -->
+<line x1="730" y1="420" x2="730" y2="460" stroke="#BA7517" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+<g class="woc-node" onclick="openModal('dx3')">
+  <rect x="580" y="460" width="300" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+  <text x="730" y="479" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">Perfusi Perifer Tidak Efektif (D.0015)</text>
+  <text x="730" y="497" text-anchor="middle" font-size="11" fill="#633806">Aktual · PRIORITAS 3 · Nikardipin drip aktif</text>
+</g>
+
+<!-- Perfusi perifer → risiko CJ -->
+<line x1="730" y1="508" x2="730" y2="548" stroke="#BA7517" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+<g class="woc-node" onclick="openModal('dx7b')">
+  <rect x="580" y="548" width="300" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+  <text x="730" y="567" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">Risiko Penurunan Curah Jantung (D.0011)</text>
+  <text x="730" y="585" text-anchor="middle" font-size="11" fill="#633806">Risiko · Hb 10,5 g/dL · takikardia &gt;120x/mnt</text>
+</g>
+
+<!-- Perfusi perifer → eliminasi urine -->
+<line x1="650" y1="508" x2="580" y2="548" stroke="#BA7517" stroke-width="1" stroke-dasharray="4 3" fill="none" marker-end="url(#arr)"/>
+<g class="woc-node" onclick="openModal('dx11')">
+  <rect x="380" y="548" width="185" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+  <text x="472" y="567" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">Gangguan Eliminasi Urine</text>
+  <text x="472" y="585" text-anchor="middle" font-size="11" fill="#633806">(D.0040) · Aktual · ureum ↑</text>
+</g>
+
+<!-- ═══ MOBILITAS & DEKUBITUS JATUH ═══ -->
+<line x1="430" y1="508" x2="210" y2="548" stroke="#BA7517" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+<g class="woc-node" onclick="openModal('dx9')">
+  <rect x="55" y="548" width="310" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+  <text x="210" y="567" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">Gangguan Mobilitas Fisik (D.0054)</text>
+  <text x="210" y="585" text-anchor="middle" font-size="11" fill="#633806">Aktual · PRIORITAS 9 · imobilitas &gt;11 hari</text>
+</g>
+
+<line x1="150" y1="596" x2="150" y2="636" stroke="#BA7517" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+<line x1="270" y1="596" x2="310" y2="636" stroke="#BA7517" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+
+<g class="woc-node" onclick="openModal('dx15')">
+  <rect x="40" y="636" width="220" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+  <text x="150" y="655" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">Risiko Dekubitus (D.0139)</text>
+  <text x="150" y="673" text-anchor="middle" font-size="11" fill="#633806">Risiko · Braden Q rendah</text>
+</g>
+
+<g class="woc-node" onclick="openModal('dx16')">
+  <rect x="275" y="636" width="220" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+  <text x="385" y="655" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">Risiko Jatuh (D.0143)</text>
+  <text x="385" y="673" text-anchor="middle" font-size="11" fill="#633806">Risiko · Humpty Dumpty 16</text>
+</g>
+
+<!-- ═══ SIADH & ELEKTROLIT ═══ -->
+<path d="M 730 244 Q 580 700 490 740" fill="none" stroke="#1D9E75" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+<g class="woc-node" onclick="openModal('siadh')">
+  <rect x="335" y="740" width="310" height="48" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/>
+  <text x="490" y="759" text-anchor="middle" font-size="12" font-weight="700" fill="#085041">SIADH → hiponatremia persisten</text>
+  <text x="490" y="777" text-anchor="middle" font-size="11" fill="#0F6E56">Na 131→123→128 mEq/L · koreksi NaCl 3%</text>
+</g>
+
+<line x1="490" y1="788" x2="490" y2="828" stroke="#BA7517" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+<g class="woc-node" onclick="openModal('dx5')">
+  <rect x="335" y="828" width="310" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+  <text x="490" y="847" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">Ketidakseimbangan Elektrolit (D.0037)</text>
+  <text x="490" y="865" text-anchor="middle" font-size="11" fill="#633806">Aktual · PRIORITAS 5 · Na 128 mEq/L</text>
+</g>
+
+<line x1="490" y1="876" x2="490" y2="916" stroke="#BA7517" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+<g class="woc-node" onclick="openModal('dx-kejang')">
+  <rect x="335" y="916" width="310" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+  <text x="490" y="935" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">Risiko Kejang (D.0021)</text>
+  <text x="490" y="953" text-anchor="middle" font-size="11" fill="#633806">Risiko · Na 128 + lesi subcortical + CRP 10,50</text>
+</g>
+
+<!-- ═══ STRESS ULCER & PERDARAHAN ═══ -->
+<path d="M 730 508 Q 860 680 820 740" fill="none" stroke="#378ADD" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+<g class="woc-node" onclick="openModal('ulcer')">
+  <rect x="695" y="740" width="225" height="48" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/>
+  <text x="808" y="759" text-anchor="middle" font-size="12" font-weight="700" fill="#085041">Stress ulcer → erosi mukosa</text>
+  <text x="808" y="777" text-anchor="middle" font-size="11" fill="#0F6E56">Kortikosteroid + kondisi kritis</text>
+</g>
+
+<line x1="808" y1="788" x2="808" y2="828" stroke="#BA7517" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+<g class="woc-node" onclick="openModal('dx6')">
+  <rect x="680" y="828" width="256" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+  <text x="808" y="847" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">Perdarahan (D.0012)</text>
+  <text x="808" y="865" text-anchor="middle" font-size="11" fill="#633806">Aktual · PRIORITAS 6 · Hb 10,5 g/dL</text>
+</g>
+
+<line x1="770" y1="876" x2="720" y2="916" stroke="#BA7517" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+<line x1="808" y1="876" x2="808" y2="916" stroke="#BA7517" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+
+<g class="woc-node" onclick="openModal('dx7n')">
+  <rect x="660" y="916" width="145" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+  <text x="732" y="935" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">Defisit Nutrisi</text>
+  <text x="732" y="953" text-anchor="middle" font-size="11" fill="#633806">(D.0019) · P.7</text>
+</g>
+
+<g class="woc-node" onclick="openModal('dx13')">
+  <rect x="820" y="916" width="100" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+  <text x="870" y="935" text-anchor="middle" font-size="11" font-weight="700" fill="#412402">Risiko Hipovolemia</text>
+  <text x="870" y="953" text-anchor="middle" font-size="10" fill="#633806">(D.0023) · Risiko</text>
+</g>
+
+<!-- ═══ PROSEDUR INVASIF → RISIKO INFEKSI ═══ -->
+<path d="M 490 420 Q 180 600 150 740" fill="none" stroke="#378ADD" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+<g class="woc-node" onclick="openModal('invasif')">
+  <rect x="20" y="740" width="240" height="48" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/>
+  <text x="140" y="759" text-anchor="middle" font-size="12" font-weight="700" fill="#085041">Disruksi barier + imunosupresi</text>
+  <text x="140" y="777" text-anchor="middle" font-size="11" fill="#0F6E56">VP Shunt + PICC + NGT + Deksametason</text>
+</g>
+
+<line x1="140" y1="788" x2="140" y2="828" stroke="#BA7517" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+<g class="woc-node" onclick="openModal('dx17')">
+  <rect x="20" y="828" width="240" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+  <text x="140" y="847" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">Risiko Infeksi (D.0142)</text>
+  <text x="140" y="865" text-anchor="middle" font-size="11" fill="#633806">Risiko · CRP 10,50 · bakteriuria ↑</text>
+</g>
+
+<line x1="140" y1="876" x2="140" y2="916" stroke="#BA7517" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+<g class="woc-node" onclick="openModal('dx18')">
+  <rect x="20" y="916" width="240" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+  <text x="140" y="935" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">Risiko Hipertermia (D.0130)</text>
+  <text x="140" y="953" text-anchor="middle" font-size="11" fill="#633806">Risiko · sitokin proinflamasi aktif</text>
+</g>
+
+<!-- ═══ NYERI AKUT ═══ -->
+<line x1="490" y1="508" x2="490" y2="1020" stroke="#D85A30" stroke-width="1" stroke-dasharray="5 3" fill="none" marker-end="url(#arr)"/>
+<g class="woc-node" onclick="openModal('dx4n')">
+  <rect x="335" y="1020" width="310" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+  <text x="490" y="1039" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">Nyeri Akut (D.0077)</text>
+  <text x="490" y="1057" text-anchor="middle" font-size="11" fill="#633806">Aktual · PRIORITAS 4 · CPOT 4</text>
+</g>
+
+<!-- ═══ PSIKOSOSIAL ═══ -->
+<g class="woc-node" onclick="openModal('beban')">
+  <rect x="20" y="1020" width="285" height="48" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/>
+  <text x="162" y="1039" text-anchor="middle" font-size="12" font-weight="700" fill="#085041">Beban psikologis + defisit informasi</text>
+  <text x="162" y="1057" text-anchor="middle" font-size="11" fill="#0F6E56">Ibu meninggal 2 bln lalu · OAT kompleks</text>
+</g>
+
+<line x1="162" y1="1068" x2="162" y2="1108" stroke="#BA7517" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+<line x1="262" y1="1068" x2="430" y2="1108" stroke="#BA7517" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
+
+<g class="woc-node" onclick="openModal('dx20')">
+  <rect x="20" y="1108" width="260" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+  <text x="150" y="1127" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">Ansietas (D.0080)</text>
+  <text x="150" y="1145" text-anchor="middle" font-size="11" fill="#633806">Aktual · subjek: keluarga pasien</text>
+</g>
+
+<g class="woc-node" onclick="openModal('dx19')">
+  <rect x="335" y="1108" width="310" height="48" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+  <text x="490" y="1127" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">Defisit Pengetahuan (D.0111)</text>
+  <text x="490" y="1145" text-anchor="middle" font-size="11" fill="#633806">Aktual · PRIORITAS 10 · OAT 12 bln + VP Shunt</text>
+</g>
+
+<!-- ═══ TERAPI BLOK ═══ -->
+<text x="470" y="1212" text-anchor="middle" font-size="12" font-weight="600" fill="#5a5750">— Terapi &amp; intervensi —</text>
+
+<g class="woc-node" onclick="openModal('t-oat')">
+  <rect x="20" y="1224" width="200" height="48" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="1"/>
+  <text x="120" y="1243" text-anchor="middle" font-size="12" font-weight="700" fill="#042C53">OAT Lini 2</text>
+  <text x="120" y="1261" text-anchor="middle" font-size="11" fill="#185FA5">Levo + Amikasin IV</text>
+</g>
+
+<g class="woc-node" onclick="openModal('t-vps')">
+  <rect x="240" y="1224" width="200" height="48" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="1"/>
+  <text x="340" y="1243" text-anchor="middle" font-size="12" font-weight="700" fill="#042C53">VP Shunt (17/6)</text>
+  <text x="340" y="1261" text-anchor="middle" font-size="11" fill="#185FA5">Cito · post-op H6</text>
+</g>
+
+<g class="woc-node" onclick="openModal('t-osmo')">
+  <rect x="460" y="1224" width="210" height="48" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="1"/>
+  <text x="565" y="1243" text-anchor="middle" font-size="12" font-weight="700" fill="#042C53">Osmoterapi + antihipertensi</text>
+  <text x="565" y="1261" text-anchor="middle" font-size="11" fill="#185FA5">NaCl 3% CVC + Nikardipin drip</text>
+</g>
+
+<g class="woc-node" onclick="openModal('t-tpn')">
+  <rect x="690" y="1224" width="230" height="48" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="1"/>
+  <text x="805" y="1243" text-anchor="middle" font-size="12" font-weight="700" fill="#042C53">TPN + bilas lambung</text>
+  <text x="805" y="1261" text-anchor="middle" font-size="11" fill="#185FA5">Kabiven + Aminosteril · NPO</text>
+</g>
+
+<!-- footer -->
+<rect x="20" y="1296" width="900" height="56" rx="8" fill="none" stroke="#e2ddd6" stroke-width="1"/>
+<text x="470" y="1318" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1917">Total 20 diagnosis keperawatan · 10 diagnosis prioritas dikembangkan menjadi rencana asuhan keperawatan</text>
+<text x="470" y="1336" text-anchor="middle" font-size="11" fill="#8a8580">Pembimbing: Fanny Adistie, S.Kep., Ners., M.Kep., Ph.D. · RSUP Dr. Hasan Sadikin Bandung</text>
+<text x="470" y="1352" text-anchor="middle" font-size="11" fill="#8a8580">Nurul Febrian · NIM 220120250027 · Magister Keperawatan Anak · Universitas Padjadjaran</text>
+</svg>
+  </div>
+</div>
+</div>
+
+<!-- ═══ PAGE: 20 DIAGNOSIS ═══ -->
+<div class="page" id="page-dx">
+<div class="container">
+  <div class="hero">
+    <h1>20 Diagnosis Keperawatan</h1>
+    <p style="font-size:13px;color:var(--text2);margin-top:4px">Berdasarkan SDKI · Klik setiap kartu untuk melihat DS, DO, dan alur etiologi</p>
+  </div>
+
+  <div class="section-title">A. Sistem Neurologis</div>
+  <div class="dx-grid">
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 1</div>
+      <div class="dx-name">Penurunan Kapasitas Adaptif Intrakranial</div>
+      <div class="dx-code">D.0066 · Aktual</div>
+      <span class="dx-type badge badge-amber">Aktual</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Keluarga menyatakan pasien tidak berespons saat dipanggil dan penurunan kesadaran sejak 3 hari SMRS · Pasien hanya bisa mengerang dan menggerakkan kedua tangan sesekali<br><br>
+        <strong>DO:</strong> GCS fluktuatif E3M4V2→E4M5V4 · CT Scan: hidrosefalus komunikan + transependymal edema + tuberkuloma subcortical frontoparietalis kanan (0,93x0,98x0,41 cm) · ONSD OS 0,476/OD 0,467 · Protein LCS 297 mg/dL · Hipertensi persisten TD 187/116 mmHg · TCM MTB positif<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">Infeksi MTB → inflamasi leptomeningen → obstruksi vili arakhnoid → gangguan reabsorpsi LCS → akumulasi LCS → hidrosefalus komunikan → transependymal edema → compliance otak menurun → penurunan kapasitas adaptif intrakranial</div>
+      </div>
+    </div>
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 2</div>
+      <div class="dx-name">Perfusi Serebral Tidak Efektif</div>
+      <div class="dx-code">D.0017 · Aktual</div>
+      <span class="dx-type badge badge-amber">Aktual</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Keluarga menyatakan penurunan kesadaran tidak membaik · Pasien menyatakan nyeri kepala pasca operasi (17/6)<br><br>
+        <strong>DO:</strong> GCS fluktuatif · Pupil anisokor 4/5 mm RC melambat · TD 170/100–187/116 mmHg (respons Cushing) · Kontak inadekuat persisten hingga 21/6 · Protein LCS 297 mg/dL · Glukosa LCS 50 mg/dL · Kaku kuduk (+)<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">Hidrosefalus komunikan → peningkatan TIK → kompresi pembuluh darah serebral → gangguan autoregulasi serebrovaskular → iskemia jaringan otak → disfungsi neurologis progresif → perfusi serebral tidak efektif</div>
+      </div>
+    </div>
+    <div class="dx-card" onclick="toggleCard(this)">
+      <div class="dx-name">Risiko Kejang</div>
+      <div class="dx-code">D.0021 · Risiko</div>
+      <span class="dx-type badge badge-purple">Risiko</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Keluarga menyatakan pasien mengalami penurunan kesadaran progresif sejak 3 hari SMRS · Keluarga menyatakan pasien tidak berespons saat dipanggil<br><br>
+        <strong>DO:</strong> Hiponatremia persisten Na 123→128 mEq/L · Lesi hipodens subcortical frontoparietalis kanan pada CT Scan · CRP 10,50 mg/dL inflamasi aktif · Kaku kuduk (+)<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">Lesi hipodens subcortical + inflamasi meningen → iritasi neuron kortikal → hiponatremia persisten (Na 128) → penurunan osmolaritas ekstrasel → edema sel neuron → penurunan ambang kejang → risiko kejang</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">B. Sistem Pernapasan</div>
+  <div class="dx-grid">
+    <div class="dx-card" onclick="toggleCard(this)">
+      <div class="dx-name">Gangguan Ventilasi Spontan</div>
+      <div class="dx-code">D.0004 · Aktual</div>
+      <span class="dx-type badge badge-amber">Aktual</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Keluarga menyatakan pasien sesak napas sejak 1 hari SMRS · Pasien mengeluh sesak napas kembali pada 14 dan 20 Juni<br><br>
+        <strong>DO:</strong> SpO₂ 77% room air (11/6) · RR 40x/mnt · AGD vena pH 7,402 pCO₂ 35 pO₂ 116,5 · Pola napas ireguler (20/6) · Rontgen: TB paru + infeksi sekunder · Kebutuhan O₂ dari NRM 10 lpm → NK 0,5 lpm<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">Edema serebral + peningkatan TIK → kompresi batang otak → gangguan pusat napas sentral + infiltrat TB paru → ketidakseimbangan V/Q → hipoksemia → gangguan ventilasi spontan</div>
+      </div>
+    </div>
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 8</div>
+      <div class="dx-name">Risiko Bersihan Jalan Napas Tidak Efektif</div>
+      <div class="dx-code">D.0001 · Risiko</div>
+      <span class="dx-type badge badge-purple">Risiko</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Keluarga menyatakan pasien lebih banyak tidur dan tidak berespons<br><br>
+        <strong>DO:</strong> GCS inadekuat E3–E4 fluktuatif · Refleks batuk dan menelan tidak dapat diandalkan · NGT terpasang · Membutuhkan O₂ kontinu · Pola napas ireguler dilaporkan 20/6<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">Disfungsi serebral → penurunan kesadaran fluktuatif (GCS E3–E4) → hilangnya refleks batuk dan menelan → ketidakmampuan membersihkan sekret → akumulasi sekret → risiko obstruksi jalan napas</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">C. Sistem Kardiovaskular</div>
+  <div class="dx-grid">
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 3</div>
+      <div class="dx-name">Perfusi Perifer Tidak Efektif</div>
+      <div class="dx-code">D.0015 · Aktual</div>
+      <span class="dx-type badge badge-amber">Aktual</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Pasien mengeluh sesak napas berulang · Keluarga menyatakan kondisi sangat lemah<br><br>
+        <strong>DO:</strong> TD persisten tinggi 187/116 mmHg (19/6) · Takikardia >120x/mnt · Drip Nikardipin 0,75 mcg/kg/mnt (21/6) · Hb 10,5 g/dL<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">Peningkatan TIK → kompresi batang otak → aktivasi simpatis berlebihan → vasokonstriksi arteriol perifer → hipertensi persisten → peningkatan afterload → gangguan distribusi aliran darah perifer → perfusi perifer tidak efektif</div>
+      </div>
+    </div>
+    <div class="dx-card" onclick="toggleCard(this)">
+      <div class="dx-name">Risiko Penurunan Curah Jantung</div>
+      <div class="dx-code">D.0011 · Risiko</div>
+      <span class="dx-type badge badge-purple">Risiko</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Keluarga menyatakan kondisi sangat lemah · Pasien mengeluh sesak napas berulang<br><br>
+        <strong>DO:</strong> Takikardia persisten >120x/mnt · Hb 10,5 g/dL · Drip Nikardipin aktif → refleks takikardia<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">Anemia (Hb 10,5) + hipovolemia relatif + inflamasi sistemik → takikardia kompensatorik → efek refleks takikardia Nikardipin → peningkatan beban kerja jantung → pemendekan waktu pengisian diastolik → risiko penurunan curah jantung</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">D. Nyeri</div>
+  <div class="dx-grid">
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 4</div>
+      <div class="dx-name">Nyeri Akut</div>
+      <div class="dx-code">D.0077 · Aktual</div>
+      <span class="dx-type badge badge-amber">Aktual</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Pasien menyatakan nyeri kepala pasca operasi (17/6) · Tidak dapat melaporkan nyeri verbal akibat penurunan kesadaran<br><br>
+        <strong>DO:</strong> CPOT 4 (nyeri sedang) · Luka operasi kepala & abdomen post VP Shunt · Takikardia persisten >120x/mnt · Peningkatan TIK sebagai sumber nyeri kepala<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">Insisi operasi kepala + abdomen + peningkatan TIK → aktivasi nosiseptor + peregangan meningen → impuls nyeri ke korteks somatosensorik → tidak dapat dilaporkan verbal (GCS inadekuat) → CPOT 4 + takikardia → nyeri akut</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">E. Pencernaan & Nutrisi</div>
+  <div class="dx-grid">
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 6</div>
+      <div class="dx-name">Perdarahan</div>
+      <div class="dx-code">D.0012 · Aktual</div>
+      <span class="dx-type badge badge-amber">Aktual</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Keluarga menyatakan pasien muntah 2x/hari sejak 10 hari SMRS berisi cairan dan sisa makanan<br><br>
+        <strong>DO:</strong> Produksi NGT kehitaman/coklat persisten 17–21/6 · Hb turun 14,0→10,5 g/dL · Ht 31,5% · D-Dimer 1,99 µg/mL · Fibrinogen 478 mg/dL · Asam Traneksamat + Vit K + Omeprazol + bilas lambung aktif<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">Kondisi kritis berkepanjangan + Deksametason 15 mg IV → iritasi & erosi mukosa lambung → perdarahan saluran cerna atas → produksi NGT kehitaman persisten → Hb ↓ 14,0→10,5 g/dL + Ht 31,5% → perdarahan aktual</div>
+      </div>
+    </div>
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 7</div>
+      <div class="dx-name">Defisit Nutrisi</div>
+      <div class="dx-code">D.0019 · Aktual</div>
+      <span class="dx-type badge badge-amber">Aktual</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Keluarga menyatakan BB pasien turun dalam 10 hari terakhir SMRS · Keluarga menyatakan pasien muntah 2x/hari<br><br>
+        <strong>DO:</strong> NPO >5 hari · TPN: Kabiven 1200 ml + Aminosteril 100 ml = 1.016 kkal (83% REE) · Hb 10,5 g/dL · Hiperkatabolisme TB aktif + pasca operasi · Amuba (+) dan jamur (+) di feses<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">Penurunan kesadaran + kondisi NPO pasca VP Shunt → ketidakmampuan asupan oral → hiperkatabolisme TB + pasca operasi → kebutuhan energi > asupan → defisit nutrisi</div>
+      </div>
+    </div>
+    <div class="dx-card" onclick="toggleCard(this)">
+      <div class="dx-name">Gangguan Eliminasi Urine</div>
+      <div class="dx-code">D.0040 · Aktual</div>
+      <span class="dx-type badge badge-amber">Aktual</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Pasien tidak dapat menyampaikan keluhan secara verbal<br><br>
+        <strong>DO:</strong> Ureum 23,2→41,7 mg/dL · Kreatinin 0,53→0,84 mg/dL · Bakteriuria 2.030/µL + eritrosit 188,4 (19/6) · Amikasin IV aktif (nefrotoksik) · Hipertensi persisten · Furosemid atas rekomendasi nefrologi<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">Hipertensi persisten + Amikasin 500 mg IV → gangguan autoregulasi ginjal + kerusakan tubular → penurunan GFR → perubahan komposisi urine → ureum ↑ + kreatinin ↑ + bakteriuria → gangguan eliminasi urine</div>
+      </div>
+    </div>
+    <div class="dx-card" onclick="toggleCard(this)">
+      <div class="dx-name">Risiko Hipovolemia</div>
+      <div class="dx-code">D.0023 · Risiko</div>
+      <span class="dx-type badge badge-purple">Risiko</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Keluarga menyatakan kondisi sangat lemah<br><br>
+        <strong>DO:</strong> NGT kehitaman persisten · Hb 10,5 g/dL Ht 31,5% · Furosemid 30 mg/8 jam IV · NPO >5 hari · Takikardia >120x/mnt · BAB cair 3x (16/6)<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">Perdarahan NGT aktif + Furosemid 30 mg/8 jam IV + NPO → kehilangan cairan multisumber → penurunan volume intravaskular → takikardia kompensatorik → risiko hipovolemia</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">F. Elektrolit & Cairan</div>
+  <div class="dx-grid">
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 5</div>
+      <div class="dx-name">Ketidakseimbangan Elektrolit</div>
+      <div class="dx-code">D.0037 · Aktual</div>
+      <span class="dx-type badge badge-amber">Aktual</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Pasien tidak dapat menyampaikan keluhan<br><br>
+        <strong>DO:</strong> Na progresif: 131(10/6)→143(13/6 post-koreksi)→123(19/6)→128 mEq/L(21/6) · NaCl 3% via CVC aktif · Furosemid 30 mg/8 jam IV · Ca ion 4,42 mg/dL (rendah)<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">Infeksi SSP berat (TB meningitis) → aktivasi ADH berlebihan (SIADH) → retensi air di tubulus ginjal → dilusi natrium serum → hiponatremia persisten (Na 128) → risiko edema serebral + ambang kejang ↓ → ketidakseimbangan elektrolit</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">G. Integumen & Mobilitas</div>
+  <div class="dx-grid">
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 9</div>
+      <div class="dx-name">Gangguan Mobilitas Fisik</div>
+      <div class="dx-code">D.0054 · Aktual</div>
+      <span class="dx-type badge badge-amber">Aktual</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Keluarga menyatakan pasien tidak bisa bergerak mandiri · Pasien hanya menggerakkan kedua tangan sesekali<br><br>
+        <strong>DO:</strong> GCS E4M5V4 · Imobilitas total >11 hari · VP Shunt + PICC femoral + NGT terpasang · Lesi subcortical frontoparietalis kanan<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">Lesi subcortical + peningkatan TIK → disfungsi motorik kortikal → kelemahan motorik + penurunan kesadaran → ketidakmampuan pergerakan volunter → imobilitas >11 hari → risiko kontraktur + atrofi + dekubitus → gangguan mobilitas fisik</div>
+      </div>
+    </div>
+    <div class="dx-card" onclick="toggleCard(this)">
+      <div class="dx-name">Risiko Dekubitus</div>
+      <div class="dx-code">D.0139 · Risiko</div>
+      <span class="dx-type badge badge-purple">Risiko</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Keluarga menyatakan pasien tidak dapat mengubah posisi mandiri<br><br>
+        <strong>DO:</strong> Imobilitas total >11 hari · Hb 10,5 g/dL · Defisit nutrisi · Perfusi perifer terganggu · Multiple perangkat invasif<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">Penurunan kesadaran + kelemahan motorik → imobilitas total >11 hari → tekanan berkepanjangan area tulang menonjol → gangguan perfusi jaringan kulit → iskemia & hipoksia lokal → risiko dekubitus</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">H. Keselamatan</div>
+  <div class="dx-grid">
+    <div class="dx-card" onclick="toggleCard(this)">
+      <div class="dx-name">Risiko Jatuh</div>
+      <div class="dx-code">D.0143 · Risiko</div>
+      <span class="dx-type badge badge-purple">Risiko</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Keluarga menyatakan pasien tidak dapat mempertahankan posisi tubuh mandiri<br><br>
+        <strong>DO:</strong> GCS fluktuatif · Kelemahan motorik persisten · VP Shunt + PICC femoral + NGT · Humpty Dumpty Scale 16 (risiko tinggi)<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">Disfungsi serebral → penurunan kesadaran fluktuatif + kelemahan motorik → ketidakmampuan mempertahankan posisi → multiple perangkat invasif membatasi pergerakan → risiko jatuh</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">I. Infeksi & Imunitas</div>
+  <div class="dx-grid">
+    <div class="dx-card" onclick="toggleCard(this)">
+      <div class="dx-name">Risiko Infeksi</div>
+      <div class="dx-code">D.0142 · Risiko</div>
+      <span class="dx-type badge badge-purple">Risiko</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Keluarga menyatakan riwayat kontak TB dari ibu yang meninggal akibat TB paru<br><br>
+        <strong>DO:</strong> VP Shunt + PICC femoral + NGT sebagai port of entry · Deksametason 15 mg IV (supresi imun) · CRP 10,50 mg/dL · Leukosit 11,44×10³/µL post-op · Bakteriuria 2.030/µL<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">VP Shunt + PICC + NGT → disruksi barier kulit/mukosa → Deksametason 15 mg IV → supresi imun adaptif → kerentanan nosokomial ↑ → CRP 10,50 + bakteriuria → risiko infeksi</div>
+      </div>
+    </div>
+    <div class="dx-card" onclick="toggleCard(this)">
+      <div class="dx-name">Risiko Hipertermia</div>
+      <div class="dx-code">D.0130 · Risiko</div>
+      <span class="dx-type badge badge-purple">Risiko</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Keluarga menyatakan pasien pernah demam selama perawatan<br><br>
+        <strong>DO:</strong> CRP progresif 3,69→7,68→10,50 mg/dL · Leukosit 16,95×10³/µL (10/6) · TCM MTB (+) · Rontgen TB paru + infeksi sekunder · PCT 350 mg IV PRN<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">Infeksi MTB aktif + infeksi sekunder → aktivasi sitokin (IL-1, IL-6, TNF-α) persisten → CRP ↑ 10,50 → stimulasi pusat termoregulasi hipotalamus → risiko peningkatan set point suhu → risiko hipertermia rekuren</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">J. Psikososial & Edukasi</div>
+  <div class="dx-grid">
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 10</div>
+      <div class="dx-name">Defisit Pengetahuan</div>
+      <div class="dx-code">D.0111 · Aktual</div>
+      <span class="dx-type badge badge-amber">Aktual</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Keluarga menyatakan tidak memahami kondisi penyakit secara lengkap · Ibu meninggal akibat TB saat dalam pengobatan bulan ke-2<br><br>
+        <strong>DO:</strong> Ibu meninggal (figur utama hilang) · Regimen OAT ≥12 bulan untuk meningitis TB · Perawatan pasca VP Shunt membutuhkan pemantauan tanda bahaya · Tidak ada dokumentasi edukasi sebelumnya<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">Ibu meninggal (figur pengasuh utama) + kompleksitas OAT jangka panjang + perawatan VP Shunt → keterbatasan informasi dan pengalaman keluarga → ketidakmampuan identifikasi tanda bahaya + melanjutkan perawatan mandiri → defisit pengetahuan</div>
+      </div>
+    </div>
+    <div class="dx-card" onclick="toggleCard(this)">
+      <div class="dx-name">Ansietas</div>
+      <div class="dx-code">D.0080 · Aktual (subjek: keluarga)</div>
+      <span class="dx-type badge badge-amber">Aktual</span>
+      <div class="toggle-hint">▼ Klik untuk DS/DO & alur</div>
+      <div class="dx-etio">
+        <strong>DS:</strong> Keluarga menyatakan khawatir kondisi anak tidak membaik · Ibu baru meninggal 2 bulan lalu karena penyakit yang sama<br><br>
+        <strong>DO:</strong> Kondisi kritis anak dengan multiple komplikasi · Prognosis tidak pasti, perawatan intensif >11 hari · Prosedur invasif berulang · Kehilangan figur pengasuh utama<br><br>
+        <strong>Alur:</strong><br>
+        <div class="alur-box">Kondisi kritis anak + prognosis tidak pasti + ibu meninggal 2 bulan lalu (TB) → beban psikologis keluarga → ketidakmampuan koping adaptif → ansietas keluarga</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ PAGE: PRIORITAS ═══ -->
+<div class="page" id="page-prioritas">
+<div class="container">
+  <div class="hero">
+    <h1>10 Diagnosis Prioritas</h1>
+    <p style="font-size:13px;color:var(--text2);margin-top:4px">Dikembangkan menjadi rencana asuhan keperawatan · Berdasarkan ancaman jiwa dan hierarki kebutuhan</p>
+  </div>
+  <div class="dx-grid">
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 1</div>
+      <div class="dx-name">Penurunan Kapasitas Adaptif Intrakranial (D.0066)</div>
+      <div class="dx-code">Aktual</div>
+      <div class="toggle-hint">▼ Justifikasi</div>
+      <div class="dx-etio">Akar masalah paling sentral. Seluruh komplikasi neurologis, kardiovaskular, dan pernapasan bersumber dari peningkatan TIK. Penyelesaian diagnosis ini memberikan efek domino terluas pada seluruh sistem. Ikut membaik: D.0017, D.0015, D.0004, D.0001, D.0054, D.0143.</div>
+    </div>
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 2</div>
+      <div class="dx-name">Perfusi Serebral Tidak Efektif (D.0017)</div>
+      <div class="dx-code">Aktual</div>
+      <div class="toggle-hint">▼ Justifikasi</div>
+      <div class="dx-etio">Langsung mengancam jiwa akibat iskemia serebral progresif. Intervensinya berbeda dari D.0066 karena berfokus pada memastikan aliran darah otak adekuat, bukan sekadar menurunkan TIK. Ikut membaik: D.0004, D.0001, D.0054, D.0077.</div>
+    </div>
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 3</div>
+      <div class="dx-name">Perfusi Perifer Tidak Efektif (D.0015)</div>
+      <div class="dx-code">Aktual</div>
+      <div class="toggle-hint">▼ Justifikasi</div>
+      <div class="dx-etio">TD masih 143/94 mmHg, Nikardipin dinaikkan 21/6. Vasokonstriksi perifer aktif berkontribusi pada takikardia, beban ginjal, dan risiko dekubitus. Ikut membaik: D.0011, D.0040, D.0139.</div>
+    </div>
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 4</div>
+      <div class="dx-name">Nyeri Akut (D.0077)</div>
+      <div class="dx-code">Aktual</div>
+      <div class="toggle-hint">▼ Justifikasi</div>
+      <div class="dx-etio">CPOT 4 terukur objektif. Nyeri berkontribusi langsung pada takikardia >120x/mnt yang memperburuk perfusi dan beban jantung. Intervensi keperawatan mandiri. Ikut membaik: D.0011, D.0023.</div>
+    </div>
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 5</div>
+      <div class="dx-name">Ketidakseimbangan Elektrolit (D.0037)</div>
+      <div class="dx-code">Aktual</div>
+      <div class="toggle-hint">▼ Justifikasi</div>
+      <div class="dx-etio">Na 128 mEq/L masih dikoreksi aktif. Hiponatremia memperparah edema serebral dan menurunkan ambang kejang. Berbahaya jika dibiarkan. Ikut membaik: D.0066 (osmolaritas ↑ → edema ↓), D.0021.</div>
+    </div>
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 6</div>
+      <div class="dx-name">Perdarahan (D.0012)</div>
+      <div class="dx-code">Aktual</div>
+      <div class="toggle-hint">▼ Justifikasi</div>
+      <div class="dx-etio">NGT kehitaman persisten, Hb ↓ 14,0→10,5 g/dL. Perdarahan tidak tertangani memperburuk anemia, hipovolemia, dan takikardia. Ikut membaik: D.0023, D.0011, D.0019.</div>
+    </div>
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 7</div>
+      <div class="dx-name">Defisit Nutrisi (D.0019)</div>
+      <div class="dx-code">Aktual</div>
+      <div class="toggle-hint">▼ Justifikasi</div>
+      <div class="dx-etio">NPO >5 hari, hiperkatabolisme TB aktif, TPN berjalan 83% REE. Defisit nutrisi memperburuk penyembuhan luka operasi, imunitas, dan massa otot. Ikut membaik: D.0054, D.0139, D.0142.</div>
+    </div>
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 8</div>
+      <div class="dx-name">Risiko Bersihan Jalan Napas Tidak Efektif (D.0001)</div>
+      <div class="dx-code">Risiko</div>
+      <div class="toggle-hint">▼ Justifikasi</div>
+      <div class="dx-etio">GCS tidak adekuat menyebabkan hilangnya refleks protektif jalan napas. Suction, pemantauan bunyi napas, dan positioning adalah domain mandiri keperawatan. Ikut membaik: D.0004.</div>
+    </div>
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 9</div>
+      <div class="dx-name">Gangguan Mobilitas Fisik (D.0054)</div>
+      <div class="dx-code">Aktual</div>
+      <div class="toggle-hint">▼ Justifikasi</div>
+      <div class="dx-etio">Imobilitas >11 hari membutuhkan ROM pasif, repositioning tiap 2 jam, dan stimulasi proprioseptif sebagai intervensi mandiri keperawatan. Menjadi payung pencegahan dekubitus dan kontraktur. Ikut membaik: D.0139, D.0143.</div>
+    </div>
+    <div class="dx-card priority" onclick="toggleCard(this)">
+      <div class="p-num">Prioritas 10</div>
+      <div class="dx-name">Defisit Pengetahuan (D.0111)</div>
+      <div class="dx-code">Aktual</div>
+      <div class="toggle-hint">▼ Justifikasi</div>
+      <div class="dx-etio">Bersifat mandiri dan tidak akan teratasi oleh intervensi klinis apapun. Krusial untuk keberlangsungan perawatan pasca rawat, kepatuhan OAT ≥12 bulan, dan pemantauan VP Shunt di rumah. Ikut membaik: D.0080.</div>
+    </div>
+  </div>
+
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin-top:8px;font-size:12px;color:var(--text2);line-height:1.7">
+    <strong style="color:var(--text)">Diagnosis non-prioritas (dicantumkan pada Bagian 15 — Daftar Diagnosis Lengkap):</strong><br>
+    Risiko Kejang (D.0021) · Gangguan Ventilasi Spontan (D.0004) · Gangguan Eliminasi Urine (D.0040) · Risiko Penurunan Curah Jantung (D.0011) · Risiko Hipovolemia (D.0023) · Risiko Dekubitus (D.0139) · Risiko Jatuh (D.0143) · Risiko Infeksi (D.0142) · Risiko Hipertermia (D.0130) · Ansietas (D.0080) — akan ikut teratasi seiring penanganan 10 diagnosis prioritas di atas.
+  </div>
+</div>
+</div>
+
+<!-- ═══ PAGE: TERAPI ═══ -->
+<div class="page" id="page-terapi">
+<div class="container">
+  <div class="hero">
+    <h1>Terapi yang Diberikan</h1>
+    <p style="font-size:13px;color:var(--text2);margin-top:4px">Rekapitulasi seluruh terapi aktif per 22 Juni 2026</p>
+  </div>
+  <div class="section-title">Antibiotik & OAT</div>
+  <div class="terapi-grid">
+    <div class="terapi-card">
+      <h4>OAT Lini 1 (ditunda sementara karena PSMBA)</h4>
+      <ul>
+        <li>Rifampisin 1×450 mg per sonde</li>
+        <li>Isoniazid 1×300 mg per sonde</li>
+        <li>Pirazinamid 1×1000 mg per sonde</li>
+        <li>Etambutol 1×750 mg per sonde</li>
+        <li>Prednison 5 mg 4-4-4 tab per sonde</li>
+      </ul>
+    </div>
+    <div class="terapi-card">
+      <h4>OAT Lini 2 (mulai 17 Juni 2026)</h4>
+      <ul>
+        <li>Levofloksasin 1×500 mg IV</li>
+        <li>Amikasin 1×500 mg IV</li>
+        <li>Deksametason 1×15 mg IV (ditunda selama PSMBA)</li>
+      </ul>
+    </div>
+    <div class="terapi-card">
+      <h4>Antibiotik lain</h4>
+      <ul>
+        <li>Ceftriaxone 1,6 g tiap 12 jam IV (H9 per 22/6)</li>
+        <li>Metronidazol 240 mg tiap 12 jam IV (H6 per 22/6)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="section-title">Antihipertensi & Neurologi</div>
+  <div class="terapi-grid">
+    <div class="terapi-card">
+      <h4>Manajemen TIK & Hidrasi</h4>
+      <ul>
+        <li>Osmoterapi NaCl 3% 15 ml/jam via CVC (koreksi hiponatremia)</li>
+        <li>Asetazolamid 160 mg tiap 8 jam PO (ditunda)</li>
+        <li>Furosemid 30 mg tiap 8 jam IV</li>
+      </ul>
+    </div>
+    <div class="terapi-card">
+      <h4>Antihipertensi</h4>
+      <ul>
+        <li>Drip Nikardipin 0,75 mcg/kg/mnt (~1,5 ml/jam) IV</li>
+        <li>Target TD: p50 99/60 · p90 112/73 · p95 116/76 mmHg</li>
+      </ul>
+    </div>
+    <div class="terapi-card">
+      <h4>Post VP Shunt (17 Juni 2026)</h4>
+      <ul>
+        <li>Asam Traneksamat 3×350 mg IV</li>
+        <li>Vitamin K 3×5 mg IV</li>
+        <li>Omeprazol 2×40 mg IV</li>
+        <li>Bilas lambung NaCl 0,9% 50 ml tiap 8 jam</li>
+      </ul>
+    </div>
+  </div>
+  <div class="section-title">Nutrisi & Cairan</div>
+  <div class="terapi-grid">
+    <div class="terapi-card">
+      <h4>Nutrisi Parenteral Total (NPO)</h4>
+      <ul>
+        <li>Kabiven 1.200 ml/24 jam (800 kkal)</li>
+        <li>Aminosteril 10% 100 ml/24 jam (40 kkal)</li>
+        <li>KaenMg3 440 ml/24 jam (176 kkal)</li>
+        <li>Total: 1.016 kkal/hari = 83% REE</li>
+      </ul>
+    </div>
+    <div class="terapi-card">
+      <h4>Cairan & Target</h4>
+      <ul>
+        <li>Kebutuhan cairan: 1.540 ml/24 jam</li>
+        <li>REE: 1.219 kkal/hari</li>
+        <li>RDA: 1.920 kkal/hari</li>
+        <li>Suplementasi O₂: NK 0,5 lpm</li>
+      </ul>
+    </div>
+    <div class="terapi-card">
+      <h4>Kondisional</h4>
+      <ul>
+        <li>Paracetamol 350 mg IV jika S &gt;38°C</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ PAGE: INFO ═══ -->
+<div class="page" id="page-info">
+<div class="container">
+  <div class="hero">
+    <h1>Informasi Pasien</h1>
+    <p style="font-size:13px;color:var(--text2);margin-top:4px">Ringkasan identitas dan data klinis utama</p>
+  </div>
+  <div class="section-title">Identitas & Data Klinis Saat Pengkajian (22 Juni 2026)</div>
+  <table class="info-table">
+    <tr><th>Parameter</th><th>Data</th></tr>
+    <tr><td>Jenis Kelamin / Usia</td><td>Perempuan · 9 tahun</td></tr>
+    <tr><td>Ruangan</td><td>PHCU Lantai 2, RSUP Dr. Hasan Sadikin Bandung</td></tr>
+    <tr><td>Tanggal Masuk RS</td><td>10 Juni 2026 (dirujuk dari RS Wijaya Kusuma, dirawat sejak 6/6)</td></tr>
+    <tr><td>Tanggal Dikaji</td><td>22 Juni 2026, pukul 08.00 WIB</td></tr>
+    <tr><td>Diagnosis Medis Utama</td><td>Post VP Shunt H6 ec Acquired Hydrocephalus due to Arachnoid Scar due to Suspect Meningitis TB DD/ Serous Meningitis + Meningitis TB Vellore Grade III + TB Paru Terkonfirmasi Bakteriologis + Sepsis (Perbaikan) + PSMBA ec Stress Ulcer + Amebiasis Intestinal + Imbalans Elektrolit (Hiponatremia, Hipokalsemia)</td></tr>
+    <tr><td>DPJP</td><td>dr. dr. Mirna Sobana, SpBS., SubSR N-Ped(K), M.Kes</td></tr>
+    <tr><td>Pembimbing Klinik</td><td>Fanny Adistie, S.Kep., Ners., M.Kep., Ph.D.</td></tr>
+    <tr><td>Mahasiswa</td><td>Nurul Febrian · NIM 220120250027</td></tr>
+    <tr><td>Program Studi</td><td>Magister Keperawatan Anak · Universitas Padjadjaran</td></tr>
+  </table>
+  <div class="section-title">Tanda Vital Saat Pengkajian</div>
+  <table class="info-table">
+    <tr><th>Parameter</th><th>Hasil</th><th>Normal (9 tahun)</th><th>Interpretasi</th></tr>
+    <tr><td>Kesadaran / GCS</td><td>Somnolen · E3M5V2 = 10</td><td>Kompos mentis / 15</td><td>Abnormal: penurunan kesadaran</td></tr>
+    <tr><td>Tekanan Darah</td><td>120/90 mmHg</td><td>p50: 99/60 · p95: 116/76</td><td>Borderline: di atas p90</td></tr>
+    <tr><td>Nadi</td><td>116 x/menit</td><td>70–110 x/menit</td><td>Takikardia ringan</td></tr>
+    <tr><td>Pernapasan</td><td>26 x/menit</td><td>18–25 x/menit</td><td>Takipnea ringan</td></tr>
+    <tr><td>Suhu</td><td>36,5 °C</td><td>36,5–37,5 °C</td><td>Normal</td></tr>
+    <tr><td>SpO₂</td><td>99% dengan NK 0,5 lpm</td><td>&gt;95%</td><td>Normal dengan suplementasi minimal</td></tr>
+  </table>
+  <div class="section-title">Data Antropometri & Status Gizi</div>
+  <table class="info-table">
+    <tr><th>Parameter</th><th>Hasil</th><th>Interpretasi</th></tr>
+    <tr><td>Berat Badan</td><td>32 kg</td><td>—</td></tr>
+    <tr><td>Tinggi Badan</td><td>143 cm</td><td>—</td></tr>
+    <tr><td>BB/U (Z-Score)</td><td>-0,3 SD</td><td>Normal (-2 s.d. +2 SD)</td></tr>
+    <tr><td>TB/U (Z-Score)</td><td>+0,8 SD</td><td>Normal</td></tr>
+    <tr><td>IMT/U (Z-Score)</td><td>-0,6 SD</td><td>Normal (catatan: tim gizi menilai gizi kurang)</td></tr>
+  </table>
+</div>
+</div>
+
+<!-- MODAL DATA -->
+<script>
+const data = {
+  'etio-mtb': {t:'Infeksi Mycobacterium tuberculosis',b:'TCM MTB positif Medium dari aspirat lambung (10 & 11 Juni 2026). Riwayat kontak erat: ibu kandung meninggal akibat TB Paru dalam pengobatan bulan ke-2 disertai gangguan hati. Seluruh keluarga belum menjalani skrining TB hingga saat pengkajian. Basil TB menyebar secara hematogen ke SSP dan parenkim paru, memicu dua jalur patofisiologi utama yang saling memperparah.'},
+  'paru': {t:'Infiltrasi parenkim paru',b:'Infiltrasi basil TB ke parenkim paru → infiltrat paru kanan pada rontgen thorax 11 Juni 2026. Kesan: TB paru dengan infeksi sekunder. Tidak tampak kardiomegali. Kondisi ini berkontribusi pada ketidakseimbangan ventilasi-perfusi dan hipoksemia.'},
+  'ssp': {t:'Penyebaran hematogen ke SSP',b:'Basil TB mencapai subarakhnoid melalui jalur hematogen → inflamasi leptomeningen → meningitis TB Vellore Grade III. Protein LCS 297 mg/dL (normal 15–45), Nonne (+), Pandy (+), pleositosis 36 sel dengan dominasi MN 94,5%. Glukosa LCS 50 mg/dL. Marais Score 6 (Possible Meningitis TB).'},
+  'vq': {t:'Ketidakseimbangan ventilasi-perfusi',b:'Infiltrat TB paru + kompresi batang otak akibat edema serebri → disfungsi pusat napas sentral + ketidakseimbangan V/Q. SpO₂ 77% room air (11/6), RR 40x/mnt, AGD vena pH 7,402 pO₂ 116,5 menunjukkan kompensasi hiperventilasi. Pola napas ireguler dilaporkan kembali 14 & 20 Juni.'},
+  'lcs': {t:'Obstruksi vili arakhnoid → akumulasi LCS',b:'Inflamasi leptomeningen → obstruksi vili arakhnoid di granulasi Pacchioni → gangguan reabsorpsi LCS → akumulasi LCS di sistem ventrikel → hidrosefalus komunikan. Evans Index 0,39 pada CT Scan 11 Juni 2026 (normal <0,3 = patologis). Transependimal edema terlihat sebagai lesi hipodens periventrikular.'},
+  'ttik': {t:'Peningkatan TIK + edema serebri',b:'Akumulasi LCS → peningkatan tekanan intrakranial progresif. CT Scan: tuberkuloma subkortikal frontoparietalis kanan (0,93x0,98x0,41 cm) + edema vasogenik sekitar. Transependimal edema. Penyempitan sisterna chiasmatica bilateral & sisterna interpedunkular → early uncal herniation. ONSD OS 0,476/OD 0,467 mendekati batas peningkatan TIK (>0,5 cm).'},
+  'cushing': {t:'Respons Cushing: aktivasi simpatis masif',b:'Peningkatan TIK yang kritis → kompresi batang otak → aktivasi sistem saraf simpatis berlebihan (respons Cushing) → vasokonstriksi sistemik masif → hipertensi persisten. TD mencapai 187/116 mmHg pada 19 Juni 2026 (jauh di atas p95+12 = 128/88 mmHg untuk usia ini). Takikardia persisten >120x/mnt sebagai respons kompensasi.'},
+  'siadh': {t:'SIADH → hiponatremia persisten',b:'Infeksi SSP berat → stimulasi hipotalamus → sekresi ADH berlebihan (Syndrome of Inappropriate Antidiuretic Hormone) → retensi air berlebih di tubulus ginjal → dilusi natrium serum. Na: 131 (10/6) → 143 (13/6, post-koreksi) → 123 (19/6) → 128 mEq/L (21/6). Koreksi dengan NaCl 3% via CVC + Furosemid aktif.'},
+  'ulcer': {t:'Stress ulcer → erosi mukosa lambung',b:'Kondisi kritis berkepanjangan (>11 hari) + Deksametason 15 mg/hari IV → inhibisi prostaglandin pelindung mukosa + peningkatan sekresi asam lambung → iritasi dan erosi mukosa → PSMBA (Perdarahan Saluran Makan Bagian Atas). Produksi NGT kehitaman/coklat persisten sejak 17 Juni 2026.'},
+  'invasif': {t:'Disruksi barier + imunosupresi',b:'VP Shunt kepala & abdomen (17/6) + PICC femoral kiri + NGT = tiga port of entry potensial infeksi nosokomial. Deksametason 15 mg/hari IV → supresi imun adaptif (limfosit T & B). CRP 10,50 mg/dL (19/6). Bakteriuria 2.030/µL. Leukosit 11,44×10³/µL post-operasi.'},
+  'beban': {t:'Beban psikologis + defisit informasi keluarga',b:'Ibu kandung meninggal 2 bulan sebelum pasien masuk RS akibat TB Paru dalam pengobatan bulan ke-2 → kehilangan figur pengasuh utama + sumber informasi. Kondisi kritis anak dengan multiple komplikasi + prognosis tidak pasti + prosedur invasif berulang → beban psikologis keluarga tidak tertangani. Regimen OAT ≥12 bulan dan perawatan VP Shunt jangka panjang membutuhkan edukasi komprehensif.'},
+  'dx1': {t:'Penurunan Kapasitas Adaptif Intrakranial (D.0066) · PRIORITAS 1',b:'Akar masalah paling sentral. GCS fluktuatif E3M4V2→E4M5V4. CT scan: hidrosefalus komunikan + transependymal edema + tuberkuloma subcortical. ONSD mendekati batas. Protein LCS 297 mg/dL. Terapi: osmoterapi NaCl 3%, Deksametason, VP Shunt cito 17 Juni 2026. Asetazolamid 160 mg/8 jam (ditunda).'},
+  'dx2': {t:'Perfusi Serebral Tidak Efektif (D.0017) · PRIORITAS 2',b:'GCS fluktuatif. Pupil anisokor 4/5 mm RC melambat (19/6). TD 170/100–187/116 mmHg (respons Cushing). Kontak inadekuat persisten hingga 21/6. Iskemia serebral akibat kompresi vaskular oleh TIK tinggi. Protein LCS 297 mg/dL. Drip Nikardipin aktif untuk manajemen hipertensi.'},
+  'dx3': {t:'Perfusi Perifer Tidak Efektif (D.0015) · PRIORITAS 3',b:'TD 143/94 mmHg (20/6), Nikardipin dinaikkan 0,75 mcg/kg/mnt (21/6). Vasokonstriksi arteriol perifer persisten sebagai respons Cushing. Hb 10,5 g/dL berkontribusi pada vasokonstriksi kompensatorik. Takikardia >120x/mnt.'},
+  'dx4n': {t:'Nyeri Akut (D.0077) · PRIORITAS 4',b:'CPOT 4 (nyeri sedang, napas spontan): ekspresi wajah 1 + gerakan tubuh 1 + vokalisasi 1 + ketegangan otot 1. Insisi operasi kepala & abdomen post VP Shunt + peningkatan TIK → aktivasi nosiseptor. Takikardia >120x/mnt sebagai manifestasi fisiologis nyeri. PCT 350 mg IV PRN.'},
+  'dx5': {t:'Ketidakseimbangan Elektrolit (D.0037) · PRIORITAS 5',b:'Na: 131→143(koreksi)→123→128 mEq/L. Ca ion 4,42 mg/dL (rendah, normal 4,5–5,6). SIADH akibat infeksi SSP berat. Hiponatremia memperparah edema serebral dan menurunkan ambang kejang. Koreksi NaCl 3% via CVC aktif. Furosemid 30 mg/8 jam IV.'},
+  'dx6': {t:'Perdarahan (D.0012) · PRIORITAS 6',b:'Produksi NGT kehitaman/coklat persisten 17–21 Juni. Hb 14,0→10,5 g/dL. Ht 31,5%. D-Dimer 1,99 µg/mL. Fibrinogen 478 mg/dL. Stress ulcer akibat kondisi kritis + Deksametason dosis tinggi. Terapi aktif: Asam Traneksamat 3×350 mg IV + Vit K 3×5 mg IV + Omeprazol 2×40 mg IV + bilas lambung NaCl 0,9% 50 ml/8 jam.'},
+  'dx7n': {t:'Defisit Nutrisi (D.0019) · PRIORITAS 7',b:'NPO >5 hari sejak 17 Juni. TPN: Kabiven 1200 ml + Aminosteril 10% 100 ml + KaenMg3 440 ml = 1.016 kkal/hari (83% REE 1.219 kkal). Hiperkatabolisme TB aktif + pasca operasi. Amuba (+) dan jamur (+) di feses (gangguan absorpsi usus jika makan per oral). Tim gizi: gizi kurang.'},
+  'dx8': {t:'Risiko Bersihan Jalan Napas Tidak Efektif (D.0001) · PRIORITAS 8',b:'GCS fluktuatif E3–E4 → refleks batuk dan menelan tidak dapat diandalkan → potensi akumulasi sekret. NGT terpasang untuk dekompresi. Pola napas ireguler (20/6). Membutuhkan suplementasi O₂ kontinu meskipun sudah NK 0,5 lpm.'},
+  'dx9': {t:'Gangguan Mobilitas Fisik (D.0054) · PRIORITAS 9',b:'Imobilitas total >11 hari. GCS E4M5V4 = respons motorik terlokalisasi, belum normal. Lesi subcortical frontoparietalis kanan. VP Shunt + PICC femoral + NGT membatasi pergerakan. Risiko dekubitus tercatat sejak 13 Juni. ROM pasif dan repositioning tiap 2 jam sebagai intervensi mandiri keperawatan.'},
+  'dx11': {t:'Gangguan Eliminasi Urine (D.0040)',b:'Ureum 23,2→41,7 mg/dL. Kreatinin 0,53→0,84 mg/dL. Bakteriuria 2.030/µL + eritrosit 188,4/µL (19/6). Amikasin 500 mg IV aktif (nefrotoksik). Hipertensi persisten → gangguan autoregulasi ginjal. Furosemid 30 mg/8 jam IV atas rekomendasi konsultasi nefrologi.'},
+  'dx13': {t:'Risiko Hipovolemia (D.0023)',b:'Perdarahan NGT aktif + Furosemid 30 mg/8 jam IV + NPO >5 hari → kehilangan cairan dari multiple kompartemen. Takikardia kompensatorik >120x/mnt. Loading RL 320 ml diberikan berulang (12 & 14/6). BAB cair 3x (16/6) akibat amebiasis intestinal.'},
+  'dx-kejang': {t:'Risiko Kejang (D.0021)',b:'DS: penurunan kesadaran progresif sejak 3 hari SMRS. DO: Na 128 mEq/L (osmolaritas ↓ → edema sel neuron → ambang kejang ↓) + lesi hipodens subcortical frontoparietalis kanan + CRP 10,50 mg/dL (inflamasi aktif) + kaku kuduk (+). Tidak ada riwayat kejang terdokumentasi selama perawatan.'},
+  'dx4': {t:'Gangguan Ventilasi Spontan (D.0004)',b:'SpO₂ 77% room air (11/6). RR 40x/mnt. Pola napas ireguler (20/6). Kebutuhan O₂ dari NRM 10 lpm → NK 0,5 lpm secara bertahap. AGD vena pH 7,402 pCO₂ 35 → hiperventilasi kompensatorik. Kompresi batang otak + infiltrat TB paru sebagai mekanisme.'},
+  'dx15': {t:'Risiko Dekubitus (D.0139)',b:'Imobilitas total >11 hari. Hb 10,5 g/dL (anemia → ↓ O₂ jaringan kulit). Defisit nutrisi (83% REE). Perfusi perifer terganggu. Braden Q rendah. Tidak ditemukan lesi dekubitus aktif pada pengkajian 22/6, namun risiko sangat tinggi.'},
+  'dx16': {t:'Risiko Jatuh (D.0143)',b:'GCS fluktuatif + kelemahan motorik + multiple perangkat invasif. Humpty Dumpty Scale 16 = risiko tinggi (≥12). Terdokumentasi sebagai "berisiko tinggi" di seluruh lembar pengkajian perawat sepanjang perawatan.'},
+  'dx17': {t:'Risiko Infeksi (D.0142)',b:'Port of entry: VP Shunt (kepala & abdomen) + PICC femoral kiri + NGT. Deksametason 15 mg/hari → supresi imun adaptif. CRP 10,50 mg/dL. Leukosit 11,44×10³/µL post-op. Bakteriuria 2.030/µL (curiga ISK). Luka operasi kepala dan abdomen tertutup kassa.'},
+  'dx18': {t:'Risiko Hipertermia (D.0130)',b:'CRP progresif: 3,69 (10/6) → 7,68 (11/6) → 10,50 mg/dL (19/6). Leukosit 16,95×10³/µL (10/6). Infeksi MTB aktif + amebiasis intestinal + suspek ISK → aktivasi sitokin proinflamasi (IL-1, IL-6, TNF-α) persisten. PCT 350 mg IV PRN tersedia.'},
+  'dx19': {t:'Defisit Pengetahuan (D.0111) · PRIORITAS 10',b:'Ibu meninggal (figur pengasuh utama + sumber informasi TB hilang). Regimen OAT ≥12 bulan untuk meningitis TB. Perawatan pasca VP Shunt: pemantauan tanda bahaya (sakit kepala berat, penurunan kesadaran, demam, bengkak di sepanjang shunt). Tidak ada dokumentasi edukasi sebelumnya.'},
+  'dx20': {t:'Ansietas (D.0080) — subjek: keluarga',b:'Kondisi kritis anak dengan multiple komplikasi + prognosis tidak pasti + prosedur invasif berulang. Kehilangan ibu kandung 2 bulan sebelumnya (sumber kontak TB + figur pengasuh utama). Beban psikologis kehilangan + kondisi kritis anak berlangsung bersamaan → koping keluarga tidak adaptif.'},
+  't-oat': {t:'OAT — Obat Anti Tuberkulosis',b:'OAT Lini 2: Levofloksasin 500 mg IV + Amikasin 500 mg IV (mulai 17/6, suspeк resisten OAT). OAT Lini 1 (ditunda sementara karena PSMBA): Rifampisin 450 mg + Isoniazid 300 mg + Pirazinamid 1000 mg + Etambutol 750 mg per sonde, Prednison 5 mg 4-4-4 tab. Minimal 12 bulan untuk meningitis TB.'},
+  't-vps': {t:'VP Shunt (Ventriculoperitoneal Shunt)',b:'VP Shunt cito dilakukan 17 Juni 2026 untuk mengatasi hidrosefalus komunikan persisten dengan tanda-tanda TTIK yang tidak teratasi dengan osmoterapi. Kateter dari ventrikel lateralis dialirkan ke rongga peritoneum. Pasca VP Shunt H6 per 22 Juni 2026. Komplikasi dipantau: infeksi shunt, disfungsi shunt, over-draining.'},
+  't-osmo': {t:'Osmoterapi + Antihipertensi',b:'NaCl 3% 15 ml/jam via CVC untuk koreksi hiponatremia (Na target 130–135 mEq/L, kecepatan koreksi ≤8–10 mEq/L/24 jam untuk mencegah osmotic demyelination syndrome). Drip Nikardipin 0,75 mcg/kg/mnt IV untuk manajemen hipertensi berat. Furosemid 30 mg/8 jam IV untuk manajemen SIADH + beban cairan. Asetazolamid 160 mg/8 jam (ditunda).'},
+  't-tpn': {t:'Total Parenteral Nutrition (TPN) + Bilas Lambung',b:'NPO total sejak 17 Juni. TPN via CVC: Kabiven 1200 ml (800 kkal) + Aminosteril 10% 100 ml (40 kkal) + KaenMg3 440 ml (176 kkal) = 1.016 kkal/hari (83% REE 1.219 kkal). Bilas lambung NaCl 0,9% 50 ml tiap 8 jam untuk manajemen PSMBA dan dekompresi lambung. Omeprazol 2×40 mg IV + Asam Traneksamat + Vit K aktif.'}
+};
+
+function openModal(id) {
+  const d = data[id];
+  if (!d) return;
+  document.getElementById('modal-body').innerHTML = `<h2>${d.t}</h2><p class="modal-code" style="margin-bottom:14px;font-size:13px;color:var(--text2)">${d.b}</p>`;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal(e) { if (e.target === document.getElementById('modal-overlay')) closeModalBtn(); }
+function closeModalBtn() { document.getElementById('modal-overlay').classList.remove('open'); }
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function toggleCard(el) {
+  el.classList.toggle('open');
+  const hint = el.querySelector('.toggle-hint');
+  if (hint) hint.textContent = el.classList.contains('open') ? '▲ Tutup' : '▼ Klik untuk DS/DO & alur';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalBtn(); });
+</script>
+</body>
+</html>
